@@ -20,6 +20,7 @@ import {
 } from 'lucide-react';
 import { THEME_PRESETS } from '../data/mockData';
 import BrandLogo from './BrandLogo';
+import { APP_ENV } from '../config/env';
 
 const ROLE_META = {
   admin: { icon: ShieldCheck },
@@ -74,7 +75,7 @@ export default function TopBar({
           <div className="flex items-center gap-4 min-w-0">
             <span className="hidden md:inline-flex items-center gap-1.5 text-slate-300 tabular-nums">
               <Phone className="w-3.5 h-3.5 text-emerald-400" />
-              +91 20 2565 4400
+              {APP_ENV.supportPhone}
             </span>
             <span className="inline-flex items-center gap-1.5 text-amber-300 font-semibold truncate">
               <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse shrink-0" />

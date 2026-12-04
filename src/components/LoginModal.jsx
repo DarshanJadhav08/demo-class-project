@@ -11,6 +11,7 @@ import {
   Sparkles,
   CheckCircle2,
 } from 'lucide-react';
+import { APP_ENV } from '../config/env';
 
 const ROLE_CARDS = [
   {
@@ -18,7 +19,7 @@ const ROLE_CARDS = [
     title: 'Admin (Institute Director)',
     shortTitle: 'Admin',
     user: 'Prof. Rajesh Sharma (Director)',
-    email: 'director@aarambhscholars.in',
+    email: APP_ENV.adminEmail,
     desc: 'Revenue & P&L graphs, fee collection, batch attendance velocity, and Admission CRM.',
     icon: ShieldCheck,
     color: '#1D4ED8',
@@ -28,7 +29,7 @@ const ROLE_CARDS = [
     title: 'Teacher (Senior Faculty)',
     shortTitle: 'Teacher',
     user: 'Mrs. Priya Patil (Lead Chemistry)',
-    email: 'priya.patil@aarambhscholars.in',
+    email: APP_ENV.teacherEmail,
     desc: 'Smart QR/manual attendance, subject mastery analytics, marks entry, and doubt queue.',
     icon: UserCheck,
     color: '#059669',
@@ -38,7 +39,7 @@ const ROLE_CARDS = [
     title: 'Student (Enrolled Scholar)',
     shortTitle: 'Student',
     user: 'Aarav Kulkarni (EVE-12-JEE)',
-    email: 'aarav.k@aarambhscholars.in',
+    email: APP_ENV.studentEmail,
     desc: 'Mock score progression graph, subject radar, live MCQ quiz, study vault, and digital ID.',
     icon: BookOpen,
     color: '#D97706',
@@ -48,7 +49,7 @@ const ROLE_CARDS = [
     title: 'Parent (Guardian Portal)',
     shortTitle: 'Parent',
     user: 'Mr. Milind Kulkarni (Parent)',
-    email: 'milind.k@gmail.com',
+    email: APP_ENV.parentEmail,
     desc: 'Ward attendance & marks trend, GST fee receipts, mentor remarks, and PTM slot booking.',
     icon: Users,
     color: '#0F766E',
@@ -57,11 +58,13 @@ const ROLE_CARDS = [
 
 export default function LoginModal({ open, onClose, currentRole, onLoginRole }) {
   const [selectedRole, setSelectedRole] = useState(currentRole || 'admin');
-  const [password, setPassword] = useState('Aarambh@2026');
+  const [password, setPassword] = useState(APP_ENV.erpDemoPasscode);
+  const [errorMsg, setErrorMsg] = useState('');
 
   useEffect(() => {
     if (open && currentRole) {
       setSelectedRole(currentRole);
+      setErrorMsg('');
     }
   }, [open, currentRole]);
 
@@ -71,6 +74,11 @@ export default function LoginModal({ open, onClose, currentRole, onLoginRole }) 
 
   const handleSubmit = (e) => {
     e.preventDefault();
+    if (password.trim() !== APP_ENV.erpDemoPasscode) {
+      setErrorMsg('Invalid access passcode. Use configured ERP passcode.');
+      return;
+    }
+    setErrorMsg('');
     onLoginRole(selectedRole);
     onClose();
   };
@@ -181,10 +189,16 @@ export default function LoginModal({ open, onClose, currentRole, onLoginRole }) 
                 <input
                   type="password"
                   value={password}
-                  onChange={(e) => setPassword(e.target.value)}
+                  onChange={(e) => {
+                    setPassword(e.target.value);
+                    if (errorMsg) setErrorMsg('');
+                  }}
                   className="w-full pl-9 pr-3 py-2 rounded-xl text-xs sm:text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-200"
                 />
               </div>
+              {errorMsg && (
+                <p className="text-[11px] font-semibold text-rose-600 mt-1">{errorMsg}</p>
+              )}
             </div>
           </div>
 

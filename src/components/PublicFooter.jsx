@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { ShieldCheck, MapPin, Phone, Mail, Send } from 'lucide-react';
 import BrandLogo from './BrandLogo';
+import { APP_ENV } from '../config/env';
 
 export default function PublicFooter({
   onOpenLogin,
@@ -82,9 +83,9 @@ export default function PublicFooter({
           <div className="lg:col-span-4 space-y-3">
             <h4 className="font-display font-bold text-white text-sm">Campuses & Quick Callback</h4>
             <div className="text-xs text-slate-400 space-y-1.5 tabular-nums">
-              <div className="flex items-center gap-2"><MapPin className="w-3.5 h-3.5 text-blue-400" /> Wisdom Square, FC Road, Pune 411004</div>
-              <div className="flex items-center gap-2"><Phone className="w-3.5 h-3.5 text-emerald-400" /> +91 20 2565 4400 / +91 98230 55400</div>
-              <div className="flex items-center gap-2"><Mail className="w-3.5 h-3.5 text-amber-400" /> admissions@aarambhscholars.in</div>
+              <div className="flex items-center gap-2"><MapPin className="w-3.5 h-3.5 text-blue-400" /> {APP_ENV.campusAddress}</div>
+              <div className="flex items-center gap-2"><Phone className="w-3.5 h-3.5 text-emerald-400" /> {APP_ENV.supportPhone}</div>
+              <div className="flex items-center gap-2"><Mail className="w-3.5 h-3.5 text-amber-400" /> {APP_ENV.contactEmail}</div>
             </div>
             <form onSubmit={handleFooterCallback} className="flex gap-2 pt-2">
               <input
@@ -106,17 +107,17 @@ export default function PublicFooter({
 
         <div className="pt-6 pr-0 sm:pr-16 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-400">
           <div className="flex flex-wrap items-center justify-center sm:justify-start gap-x-2.5 gap-y-1 text-center sm:text-left">
-            <span>© 2026 Aarambh Scholars Academy. All rights reserved.</span>
+            <span>© 2026 {APP_ENV.appName}. All rights reserved.</span>
             <span className="hidden sm:inline text-slate-600">•</span>
             <span>
               Powered by{' '}
               <a
-                href="https://www.geersoft.in"
+                href={APP_ENV.poweredByUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="font-bold text-amber-300 hover:text-white underline underline-offset-4 transition"
               >
-                Geersoft
+                {APP_ENV.poweredByName}
               </a>
             </span>
           </div>

@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { X, Send, Sparkles } from 'lucide-react';
 import { COURSES } from '../data/mockData';
+import { APP_ENV } from '../config/env';
 
 export function WhatsAppIcon({ className = 'w-5 h-5' }) {
   return (
@@ -12,14 +13,14 @@ export function WhatsAppIcon({ className = 'w-5 h-5' }) {
 
 export function buildWhatsAppEnquiryUrl({ studentName = '', courseTitle = 'JEE / NEET / MHT-CET', center = 'FC Road Pune', phone = '' }) {
   const lines = [
-    'Hello Aarambh Scholars Academy,',
+    `Hello ${APP_ENV.appName},`,
     `I would like to enquire about *${courseTitle}* (2026–27 Admissions).`,
     studentName ? `Student Name: ${studentName}` : null,
     phone ? `Contact: ${phone}` : null,
     center ? `Preferred Center: ${center}` : null,
     'Please share batch timings, ASAT scholarship & demo class details.',
   ].filter(Boolean);
-  return `https://wa.me/919823055400?text=${encodeURIComponent(lines.join('\n'))}`;
+  return `https://wa.me/${APP_ENV.whatsappNumber}?text=${encodeURIComponent(lines.join('\n'))}`;
 }
 
 export default function FloatingWhatsAppWidget({ onOpenDemo }) {

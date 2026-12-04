@@ -29,6 +29,7 @@ import {
 } from 'lucide-react';
 import { MONTHLY_REVENUE_DATA } from '../../data/mockData';
 import { formatINR, getFeeStatus, downloadCSV } from '../../utils/format';
+import { APP_ENV } from '../../config/env';
 
 export default function FeesExpenseModule({
   role,
@@ -791,8 +792,8 @@ export default function FeesExpenseModule({
             <div className="p-6 space-y-5">
               <div className="flex items-start justify-between border-b border-slate-200 pb-4">
                 <div>
-                  <h3 className="text-lg font-extrabold text-slate-900">AARAMBH SCHOLARS ACADEMY</h3>
-                  <p className="text-[11px] text-slate-500">Wisdom Square, FC Road, Pune 411004 • GSTIN: 27AAACA8912K1Z5</p>
+                  <h3 className="text-lg font-extrabold text-slate-900">{APP_ENV.appName.toUpperCase()}</h3>
+                  <p className="text-[11px] text-slate-500">{APP_ENV.campusAddress} • GSTIN: {APP_ENV.gstin}</p>
                 </div>
                 <div className="text-right text-xs tabular-nums">
                   <div className="font-bold text-slate-900">{receiptData.receiptNo}</div>
